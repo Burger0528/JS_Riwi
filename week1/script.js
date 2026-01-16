@@ -257,39 +257,133 @@
 
 
 // });
+// FUNTION CALCULATE AVERAGE OF GRADES
+
+// function calcular() {
+//   // Ask how many grades
+//   let cantidad = prompt("How many grades do you want to calculate?");
+
+//   // Validate quantity
+//   if (cantidad === null || cantidad === "" || isNaN(cantidad) || cantidad <= 0) {
+//     alert("Enter a valid number of grades");
+//     return;
+//   }
+
+//   cantidad = Number(cantidad);
+
+//   let notas = []; // Array to store grades
+//   let suma = 0;
+
+//   // Loop according to the quantity
+//   for (let i = 1; i <= cantidad; i++) {
+//     let nota = prompt(`Enter grade ${i}`);
+
+//     // Validate grade
+//     if (nota === null || nota === "" || isNaN(nota) || nota < 0 || nota > 5) {
+//       alert("You must enter only numbers and between 0 and 5");
+//       return;
+//     }
+
+//     nota = Number(nota);
+//     notas.push(nota); // Add grade to array
+//     suma += nota;
+//   }
+
+//   // Calculate average
+//   let average = suma / cantidad;
+//   let message = "";
+
+//   // Check pass or fail
+//   if (average >= 3) {
+//     message = `Grades: ${notas.join(", ")}  
+// Average: ${average.toFixed(2)}  
+// Passed`;
+//   } else {
+//     message = `Grades: ${notas.join(", ")}  
+// Average: ${average.toFixed(2)}  
+// Failed`;
+//   }
+
+//   // Show result
+//   document.getElementById("resultado").innerText = message;
+// }
+// ``
+
+// let num = 2
+
+// let task = [];
+
+// const increment = ()=>{
+//     num++
+//     console.log(`el contador va en ${num}`);
+//     contador.innerHTML = `<h2>¡El contador es ${num}!</h2>`
+//     task.push(title)
+//     console.log(task)
+// }
+
+// const miBoton = document.getElementById('myBoton');
+
+// miBoton.addEventListener('click', () => {
+//     increment();
+// });
+
+// let contador = document.getElementById("contador");
 
 
 
-let num = 2
 
-let task = [];
 
-const increment = ()=>{
-    num++
-    console.log(`el contador va en ${num}`);
-    contador.innerHTML = `<h2>¡El contador es ${num}!</h2>`
-    task.push(title)
-    console.log(task)
-}
+// let title;
 
-const miBoton = document.getElementById('myBoton');
 
-miBoton.addEventListener('click', () => {
-    increment();
+// let input = document.getElementById("miInput");
+
+// input.addEventListener("input", (event) => {
+//     console.log("el texto es:", event.target.value);
+//     title = event.target.value
+// });
+//  let text = "Hola, mundo en consola"
+//  console.log(text.toUpperCase());``
+// cosnt days= { 
+// }
+import { getWeather } from "./sitio/services/weather.js";
+
+let city = "";
+const inputCity = document.getElementById("cityId");
+const buttonClima = document.getElementById("buttonClima");
+
+const textoClima = document.getElementById("textoClima");
+const imgIcon = document.getElementById("imgIcon");
+
+buttonClima.addEventListener("click", () => {
+  getResult();
 });
 
-let contador = document.getElementById("contador");
-
-
-
-
-
-let title;
-
-
-let input = document.getElementById("miInput");
-
-input.addEventListener("input", (event) => {
-    console.log("el texto es:", event.target.value);
-    title = event.target.value
+inputCity.addEventListener("input", (e) => {
+  city = e.target.value;
+  console.log(e.target.value);
 });
+
+const getResult = async () => {
+  const result = await getWeather(city);
+
+  console.log(result);
+    
+  if (result?.main) {
+    const iconCode = result.weather[0].icon;
+    const ulrIcon = `https://openweathermap.org/img/wn/${iconCode}@2x.png`  
+    textoClima.textContent = `
+            Temperatura: ${result.main.temp} °C   | 
+            Humedad: ${result.main.humidity} %    | 
+            Clima: ${result.weather[0].description}`
+            
+        ;
+    imgIcon.src = ulrIcon;
+    imgIcon.alt = result.weather[0].description;
+  } else {
+    textoClima.textContent = "Ciudad no encontrada ";
+    iconImg.src= "notfound.png";
+  ;
+  }
+};
+

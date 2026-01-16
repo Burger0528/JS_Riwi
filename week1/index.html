@@ -1,26 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script type="module"  src="./script.js"></script>
-</head>
-<body>
-<h1>Hello, JS!</h1>
-<main>
-    <section>
-        <h2>
-            Prueba de boton
-        </h2>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aprendizaje</title>
+    <script src="./script.js" type="module" defer></script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="div-father">
+      <!-- <button class="boton" id="buton">Tó-came este</button>
+      <p class="mensajee" id="mensaje"></p> -->
 
-        <button id="myBoton"> haz click</button>
-
-        <input id="miInput" placeholder="Escribe aqui..." >
-
-        <div id="contador" > </div>
-
-    </section>
-</main>
-</body>
+      <section class="section-clima">
+        <h2>Consulte el clima</h2>
+        <input id="cityId" name="city" placeholder="Ingrese una ciudad" class="input-clima"/>
+        <button id="buttonClima" class="buton-clima">Consultar </button>
+        <div class="climaa">
+          <p class="texto-clima" id="textoClima"></p>
+          <img id="imgIcon" alt="" />
+        </div>
+      </section>
+    </div>
+  </body>
 </html>

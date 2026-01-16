@@ -1,0 +1,56 @@
+.section-clima {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 0;
+    background-color: #f5f5f7;
+}
+.climaa {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 420px;
+    padding: 20px;
+
+    background-color: #ffffff;
+    border-radius: 18px;
+
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.08);
+}
+.input-clima {
+    width: 40%;
+    padding: 12px 14px;
+    text-align: center;
+    font-size: 18px;
+    border-radius: 12px;
+    border: 1px solid #d2d2d7;
+    background-color: #fbfbfd;
+
+    outline: none;
+}
+
+.input-clima:focus {
+    border-color: #0071e3;
+    background-color: #ffffff;
+}
+.buton-clima {
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding: 12px 22px;
+
+    border-radius: 999px;
+    border: none;
+
+    background-color: #0071e3;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.buton-clima:hover {
+    background-color: #0066cc;
+}
